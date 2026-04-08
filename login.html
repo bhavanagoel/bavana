@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Login</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 350px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #4facfe;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #007bff;
+        }
+
+        .error {
+            color: red;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Student Login</h2>
+
+    <form method="POST" onsubmit="return validateForm()">
+
+        <input type="text" name="name" id="name" placeholder="Enter Name" required>
+
+        <input type="text" name="email" id="email" placeholder="Enter Email" required>
+
+        <input type="password" name="password" id="password" placeholder="Enter Password" required>
+
+        <input type="text" name="phone" id="phone" placeholder="Enter Phone Number" required>
+
+        <div id="errorMsg" class="error"></div>
+
+        <button type="submit">Submit</button>
+    </form>
+</div>
+
+<script>
+function validateForm() {
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+    let phone = document.getElementById("phone").value;
+    let error = document.getElementById("errorMsg");
+
+    error.innerHTML = "";
+
+    // Email validation
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if (!email.match(emailPattern)) {
+        error.innerHTML = "Invalid Email format";
+        return false;
+    }
+
+    // Password validation (8+ chars, 1 uppercase, 1 number, 1 special char)
+    let passwordPattern = /^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
+    if (!password.match(passwordPattern)) {
+        error.innerHTML = "Password must have 8+ chars, 1 uppercase, 1 number & 1 special character";
+        return false;
+    }
+
+    // Phone validation (10 digits)
+    let phonePattern = /^[0-9]{10}$/;
+    if (!phone.match(phonePattern)) {
+        error.innerHTML = "Phone must be 10 digits";
+        return false;
+    }
+
+    return true;
+}
+</script>
+
+</body>
+</html>

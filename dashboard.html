@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            color: white;
+        }
+
+        .navbar {
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 90vh;
+        }
+
+        .card {
+            background: white;
+            color: black;
+            padding: 30px;
+            border-radius: 15px;
+            width: 380px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .card h2 {
+            margin-bottom: 10px;
+        }
+
+        .info {
+            text-align: left;
+            margin-top: 15px;
+        }
+
+        .info p {
+            margin: 8px 0;
+            font-size: 15px;
+        }
+
+        .buttons {
+            margin-top: 20px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            margin: 8px 0;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .manage {
+            background: #28a745;
+            color: white;
+        }
+
+        .manage:hover {
+            background: #218838;
+        }
+
+        .add {
+            background: #17a2b8;
+            color: white;
+        }
+
+        .add:hover {
+            background: #138496;
+        }
+
+        .logout {
+            background: #dc3545;
+            color: white;
+        }
+
+        .logout:hover {
+            background: #c82333;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    🎓 Student Management Dashboard
+</div>
+
+<div class="container">
+    <div class="card">
+        <h2>Welcome, {{ name }} 👋</h2>
+
+        <div class="info">
+            <p><b>📧 Email:</b> {{ email }}</p>
+            <p><b>📱 Phone:</b> {{ phone }}</p>
+        </div>
+
+        <div class="buttons">
+            <!-- Go to student manager -->
+            <form action="/students">
+                <button class="btn manage">📚 Manage Students</button>
+            </form>
+
+            <!-- Quick add (redirect to same page) -->
+            <form action="/students" method="POST">
+                <input type="hidden" name="name" value="{{ name }}">
+                <input type="hidden" name="email" value="{{ email }}">
+                <input type="hidden" name="phone" value="{{ phone }}">
+                <button class="btn add">➕ Add Me as Student</button>
+            </form>
+
+            <!-- Logout -->
+            <form action="/">
+                <button class="btn logout">🚪 Logout</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
